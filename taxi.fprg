@@ -4,31 +4,27 @@
         <attribute name="name" value="taxi"/>
         <attribute name="authors" value="Alijonov-Aminjon"/>
         <attribute name="about" value=""/>
-        <attribute name="saved" value="2026-12-18 10:22:23 "/>
+        <attribute name="saved" value="2026-12-20 12:06:24 "/>
         <attribute name="created" value="QWxpam9ub3YtQW1pbmpvbjtQQy0wMjsyMDI2LTEyLTE0OyIxMDowMTo0NCAiOzMwNjg="/>
-        <attribute name="edited" value="QWxpam9ub3YtQW1pbmpvbjtQQy0wMjsyMDI2LTEyLTE2OyIxMDoyNToyNiAiOzI7MzE4NQ=="/>
         <attribute name="edited" value="QWxpam9ub3YtQW1pbmpvbjtQQy0wMzsyMDI2LTEyLTE4OyIxMDoyMjoyMyAiOzE7MzE4MQ=="/>
+        <attribute name="edited" value="QWxpam9ub3YtQW1pbmpvbjtQQy0wMjsyMDI2LTEyLTIwOyIxMjowNjoyNCAiOzM7MzE4MA=="/>
     </attributes>
     <function name="Main" type="None" variable="">
         <parameters/>
         <body>
-            <declare name="trips, total" type="Integer" array="False" size=""/>
+            <declare name="trips, total, km, hour, rate, price" type="Integer" array="False" size=""/>
             <assign variable="trips" expression="0"/>
             <assign variable="total" expression="0"/>
             <output expression="&quot;&#1057;&#1082;&#1086;&#1083;&#1100;&#1082;&#1086; km&quot;" newline="True"/>
-            <declare name="km" type="Integer" array="False" size=""/>
             <input variable="km"/>
             <while expression="km != 0">
-                <output expression="&quot;&#1057;&#1082;&#1086;&#1083;&#1100;&#1082;&#1086; &#1095;&#1072;&#1089;&quot;" newline="True"/>
-                <declare name="hour" type="Integer" array="False" size=""/>
-                <input variable="hour"/>
-                <declare name="price" type="Integer" array="False" size=""/>
-                <declare name="rate" type="Integer" array="False" size=""/>
                 <if expression="km &lt; 0 or km &gt; 200">
                     <then>
                         <output expression="&quot;&#1053;&#1077;&#1074;&#1077;&#1088;&#1085;&#1086;&#1077; &#1088;&#1072;&#1089;&#1089;&#1090;&#1086;&#1103;&#1085;&#1080;&#1077;&quot;" newline="True"/>
                     </then>
                     <else>
+                        <input variable="hour"/>
+                        <output expression="&quot;&#1057;&#1082;&#1086;&#1083;&#1100;&#1082;&#1086; &#1095;&#1072;&#1089;&quot;" newline="True"/>
                         <if expression="hour &lt; 0 or hour &gt; 23">
                             <then>
                                 <output expression="&quot;&#1053;&#1077;&#1074;&#1077;&#1088;&#1085;&#1099;&#1081; &#1095;&#1072;&#1089;&quot;" newline="True"/>
@@ -50,14 +46,14 @@
                                     <else/>
                                 </if>
                                 <output expression="&quot;&#1057;&#1090;&#1086;&#1080;&#1084;&#1086;&#1089;&#1090;&#1100;:&quot;&amp; price" newline="True"/>
+                                <assign variable="trips" expression="trips+1"/>
+                                <assign variable="total" expression="total+price"/>
                             </else>
                         </if>
                     </else>
                 </if>
                 <output expression="&quot;&#1057;&#1082;&#1086;&#1083;&#1100;&#1082;&#1086; km&quot;" newline="True"/>
                 <input variable="km"/>
-                <assign variable="trips" expression="trips+1"/>
-                <assign variable="total" expression="total+price"/>
             </while>
             <output expression="&quot;&#1055;&#1086;&#1077;&#1079;&#1076;&#1086;&#1082;:&quot;&amp; trips" newline="True"/>
             <output expression="&quot;&#1048;&#1090;&#1086;&#1075;&#1086;:&quot; &amp; total" newline="True"/>
